@@ -1,0 +1,108 @@
+.column {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-muted);
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 400px;
+  max-height: calc(100vh - 120px);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 12px;
+    background: var(--color-surface-muted);
+  }
+
+  &__title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-secondary);
+  }
+
+  &__count {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    background: var(--color-border);
+    padding: 1px 7px;
+    border-radius: 10px;
+  }
+
+  &__add-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+    line-height: 1;
+
+    &:hover {
+      background: var(--color-border);
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__list {
+    flex: 1;
+    padding: 4px 10px 10px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 80px;
+
+    &.cdk-drop-list-dragging {
+      background: rgba(99, 102, 241, 0.03);
+    }
+  }
+
+  &__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    border: 2px dashed var(--color-border);
+    border-radius: 8px;
+    margin-top: 4px;
+  }
+}
+
+.drag-placeholder {
+  background: var(--color-primary-light);
+  border: 2px dashed var(--color-primary);
+  border-radius: 8px;
+  height: 80px;
+  transition: all 0.15s;
+}
+
+// Status dot colors
+.column[data-status="open"] .column__dot { background: #94A3B8; }
+.column[data-status="in_progress"] .column__dot { background: #6366F1; }
+.column[data-status="blocked"] .column__dot { background: #F43F5E; }
+.column[data-status="done"] .column__dot { background: #22C55E; }

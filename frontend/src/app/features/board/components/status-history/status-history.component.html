@@ -1,0 +1,31 @@
+<div class="history">
+  <h4 class="history__title">Status History</h4>
+
+  @if (loading) {
+    <div class="history__loading">Loading...</div>
+  } @else if (history.length === 0) {
+    <div class="history__empty">No history yet</div>
+  } @else {
+    <div class="history__timeline">
+      @for (entry of history; track entry.id; let last = $last) {
+        <div class="history__entry" [class.history__entry--last]="last">
+          <div class="history__dot" [attr.data-status]="entry.to_status"></div>
+          <div class="history__content">
+            <div class="history__transition">
+              @if (entry.from_status) {
+                <span class="history__status" [attr.data-status]="entry.from_status">
+                  {{ statusLabels[entry.from_status] }}
+                </span>
+                <span class="history__arrow">→</span>
+              }
+              <span class="history__status" [attr.data-status]="entry.to_status">
+                {{ statusLabels[entry.to_status] }}
+              </span>
+            </div>
+            <span class="history__date">{{ formatDate(entry.changed_at) }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,110 @@
+<div class="overlay" (click)="close()">
+  <div class="modal" (click)="$event.stopPropagation()">
+
+    <div class="modal__header">
+      <h2 class="modal__title">{{ isEditing ? 'Edit Task' : 'New Task' }}</h2>
+      <button class="modal__close" (click)="close()" aria-label="Close">✕</button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="modal__form" novalidate>
+
+      <div class="field">
+        <label class="field__label" for="title">Title <span class="field__required">*</span></label>
+        <input
+          id="title"
+          type="text"
+          class="field__input"
+          [class.field__input--error]="getFieldError('title')"
+          formControlName="title"
+          placeholder="Task title"
+          maxlength="100"
+          autocomplete="off"
+        />
+        @if (getFieldError('title')) {
+          <span class="field__error">{{ getFieldError('title') }}</span>
+        }
+        <span class="field__hint">{{ form.get('title')?.value?.length ?? 0 }}/100</span>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="description">Description</label>
+        <textarea
+          id="description"
+          class="field__textarea"
+          [class.field__input--error]="getFieldError('description')"
+          formControlName="description"
+          placeholder="Optional description..."
+          maxlength="500"
+          rows="3"
+        ></textarea>
+        @if (getFieldError('description')) {
+          <span class="field__error">{{ getFieldError('description') }}</span>
+        }
+        <span class="field__hint">{{ form.get('description')?.value?.length ?? 0 }}/500</span>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="field__label" for="status">Status</label>
+          <select id="status" class="field__select" formControlName="status">
+            @for (s of allStatuses; track s) {
+              <option [value]="s">{{ statusLabels[s] }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="deadline">Deadline</label>
+          <input
+            id="deadline"
+            type="date"
+            class="field__input"
+            formControlName="deadline"
+          />
+        </div>
+      </div>
+
+      @if (showBlockedReason) {
+        <div class="field">
+          <label class="field__label" for="blocked_reason">
+            Blocked Reason <span class="field__required">*</span>
+          </label>
+          <textarea
+            id="blocked_reason"
+            class="field__textarea field__textarea--blocked"
+            [class.field__input--error]="getFieldError('blocked_reason')"
+            formControlName="blocked_reason"
+            placeholder="What's blocking this task?"
+            rows="2"
+          ></textarea>
+          @if (getFieldError('blocked_reason')) {
+            <span class="field__error">{{ getFieldError('blocked_reason') }}</span>
+          }
+        </div>
+      }
+
+      <div class="modal__footer">
+        @if (isEditing) {
+          <button
+            type="button"
+            class="btn btn--ghost btn--danger-ghost"
+            (click)="deleteTask()"
+            [disabled]="deleting"
+          >
+            {{ deleting ? 'Deleting...' : 'Delete' }}
+          </button>
+        }
+        <div class="modal__footer-right">
+          <button type="button" class="btn btn--secondary" (click)="close()">Cancel</button>
+          <button type="submit" class="btn btn--primary" [disabled]="form.invalid || saving">
+            {{ saving ? 'Saving...' : (isEditing ? 'Save Changes' : 'Create Task') }}
+          </button>
+        </div>
+      </div>
+    </form>
+
+    @if (isEditing && task) {
+      <app-status-history [taskId]="task.id" />
+    }
+  </div>
+</div>

@@ -1,0 +1,130 @@
+.card {
+  background: var(--color-surface);
+  border-radius: 8px;
+  padding: 12px 14px;
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.15s, transform 0.15s;
+  position: relative;
+  user-select: none;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+  }
+
+  &--blocked {
+    background: #FFF1F2;
+    border-color: #FECDD3;
+  }
+
+  &--done {
+    opacity: 0.65;
+
+    .card__title {
+      text-decoration: line-through;
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  &__title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    line-height: 1.4;
+    flex: 1;
+    word-break: break-word;
+  }
+
+  &__lock {
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  &__desc {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+    margin: 0 0 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__blocked-reason {
+    font-size: 0.75rem;
+    color: #BE123C;
+    background: #FFE4E6;
+    border-radius: 4px;
+    padding: 4px 8px;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  &__blocked-label {
+    font-weight: 600;
+    margin-right: 4px;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+
+  &__deadline {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 10px;
+
+    &--overdue {
+      background: #FEE2E2;
+      color: #DC2626;
+    }
+
+    &--urgent {
+      background: #FEF3C7;
+      color: #D97706;
+    }
+
+    &--normal {
+      background: #DCFCE7;
+      color: #16A34A;
+    }
+  }
+
+  &__drag-hint {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    opacity: 0.4;
+    cursor: grab;
+    margin-left: auto;
+  }
+}
+
+// CDK drag preview
+:host.cdk-drag-preview {
+  .card {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    transform: rotate(2deg);
+    border-color: var(--color-primary);
+    opacity: 0.95;
+  }
+}
+
+:host.cdk-drag-animating {
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}

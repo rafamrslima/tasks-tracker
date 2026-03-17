@@ -1,0 +1,24 @@
+<div class="quick-add">
+  @if (!active) {
+    <button class="quick-add__trigger" (click)="activate()">
+      <span>+</span> Add task
+    </button>
+  } @else {
+    <div class="quick-add__form">
+      <input
+        #input
+        class="quick-add__input"
+        type="text"
+        placeholder="Task title..."
+        [(ngModel)]="title"
+        (keydown)="onKeyDown($event)"
+        (blur)="submit()"
+        maxlength="100"
+      />
+      <div class="quick-add__actions">
+        <button class="quick-add__btn quick-add__btn--confirm" (mousedown)="submit()">Add</button>
+        <button class="quick-add__btn quick-add__btn--cancel" (mousedown)="cancel()">✕</button>
+      </div>
+    </div>
+  }
+</div>

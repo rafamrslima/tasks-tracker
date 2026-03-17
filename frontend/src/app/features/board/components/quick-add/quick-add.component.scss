@@ -1,0 +1,86 @@
+.quick-add {
+  padding: 4px 10px 10px;
+
+  &__trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+    text-align: left;
+
+    &:hover {
+      background: var(--color-border);
+      color: var(--color-text-secondary);
+    }
+
+    span {
+      font-size: 16px;
+      font-weight: 400;
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid var(--color-primary);
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-family: inherit;
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+    outline: none;
+    box-sizing: border-box;
+
+    &::placeholder {
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  &__btn {
+    padding: 5px 12px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.8125rem;
+    font-family: inherit;
+    font-weight: 500;
+    transition: background 0.15s;
+
+    &--confirm {
+      background: var(--color-primary);
+      color: white;
+
+      &:hover {
+        background: #4F46E5;
+      }
+    }
+
+    &--cancel {
+      background: var(--color-border);
+      color: var(--color-text-secondary);
+
+      &:hover {
+        background: #CBD5E1;
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+<div class="board-root">
+  <header class="board-header">
+    <div class="board-header__inner">
+      <div class="board-header__brand">
+        <span class="board-header__icon">◈</span>
+        <h1 class="board-header__title">Kanban Board</h1>
+      </div>
+      <button class="btn btn--primary" (click)="openCreateModal()">
+        <span class="btn__icon">+</span> New Task
+      </button>
+    </div>
+  </header>
+
+  <main class="board-main">
+    <div class="board-columns">
+      @for (status of statuses; track status) {
+        <app-board-column
+          [status]="status"
+          [label]="statusLabels[status]"
+          [tasks]="columns[status]"
+          [listId]="getListId(status)"
+          [connectedTo]="connectedLists"
+          (taskDropped)="onDrop($event, status)"
+          (taskClick)="openEditModal($event)"
+          (addTask)="openCreateModal(status)"
+          (quickAdd)="onQuickAdd($event, status)"
+        />
+      }
+    </div>
+  </main>
+
+  @if (modalOpen) {
+    <app-task-modal
+      [task]="selectedTask"
+      [initialStatus]="initialStatus"
+      (saved)="onModalSaved($event)"
+      (closed)="onModalClosed()"
+      (deleted)="onTaskDeleted($event)"
+    />
+  }
+
+  @if (blockedReasonModalOpen) {
+    <app-blocked-reason-modal
+      (confirmed)="onBlockedReasonConfirm($event)"
+      (cancelled)="onBlockedReasonCancel()"
+    />
+  }
+</div>

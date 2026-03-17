@@ -1,0 +1,95 @@
+.history {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+
+  &__title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-secondary);
+    margin: 0 0 14px;
+  }
+
+  &__loading,
+  &__empty {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    padding: 8px 0;
+  }
+
+  &__timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  &__entry {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    position: relative;
+    padding-bottom: 14px;
+
+    &:not(.history__entry--last)::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 14px;
+      bottom: 0;
+      width: 1px;
+      background: var(--color-border);
+    }
+  }
+
+  &__dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 3px;
+    border: 2px solid var(--color-surface);
+    outline: 1.5px solid currentColor;
+
+    &[data-status="open"] { color: #94A3B8; background: #94A3B8; }
+    &[data-status="in_progress"] { color: #6366F1; background: #6366F1; }
+    &[data-status="blocked"] { color: #F43F5E; background: #F43F5E; }
+    &[data-status="done"] { color: #22C55E; background: #22C55E; }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__transition {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  &__status {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    padding: 1px 8px;
+    border-radius: 10px;
+
+    &[data-status="open"] { background: #F1F5F9; color: #475569; }
+    &[data-status="in_progress"] { background: #EEF2FF; color: #4338CA; }
+    &[data-status="blocked"] { background: #FFF1F2; color: #BE123C; }
+    &[data-status="done"] { background: #F0FDF4; color: #15803D; }
+  }
+
+  &__arrow {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  &__date {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+}

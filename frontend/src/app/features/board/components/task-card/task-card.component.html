@@ -1,0 +1,33 @@
+<div
+  class="card"
+  [class.card--blocked]="task.status === 'blocked'"
+  [class.card--done]="task.status === 'done'"
+  (click)="cardClick.emit(task)"
+>
+  <div class="card__header">
+    <span class="card__title">{{ task.title }}</span>
+    @if (task.status === 'blocked') {
+      <span class="card__lock" title="{{ task.blocked_reason }}">🔒</span>
+    }
+  </div>
+
+  @if (task.description) {
+    <p class="card__desc">{{ task.description }}</p>
+  }
+
+  @if (task.status === 'blocked' && task.blocked_reason) {
+    <div class="card__blocked-reason">
+      <span class="card__blocked-label">Blocked:</span>
+      {{ task.blocked_reason }}
+    </div>
+  }
+
+  <div class="card__footer">
+    @if (task.deadline) {
+      <span class="card__deadline" [class]="'card__deadline--' + deadlineClass">
+        {{ deadlineLabel }}
+      </span>
+    }
+    <span class="card__drag-hint">⠿</span>
+  </div>
+</div>

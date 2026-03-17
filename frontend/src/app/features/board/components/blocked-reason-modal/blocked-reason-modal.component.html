@@ -1,0 +1,26 @@
+<div class="overlay" (click)="cancel()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal__header">
+      <span class="modal__icon">🔒</span>
+      <h3 class="modal__title">Why is this task blocked?</h3>
+    </div>
+    <p class="modal__subtitle">Provide a reason for blocking this task.</p>
+
+    <textarea
+      #input
+      class="modal__textarea"
+      placeholder="Describe what's blocking this task..."
+      [(ngModel)]="reason"
+      rows="3"
+      (keydown.enter)="$event.preventDefault(); confirm()"
+      (keydown.escape)="cancel()"
+    ></textarea>
+
+    <div class="modal__actions">
+      <button class="btn btn--secondary" (click)="cancel()">Cancel</button>
+      <button class="btn btn--danger" [disabled]="!reason.trim()" (click)="confirm()">
+        Mark as Blocked
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="column" [attr.data-status]="status">
+  <div class="column__header">
+    <div class="column__title-wrap">
+      <span class="column__dot"></span>
+      <span class="column__title">{{ label }}</span>
+      <span class="column__count">{{ tasks.length }}</span>
+    </div>
+    <button class="column__add-btn" (click)="addTask.emit()" title="Add task">+</button>
+  </div>
+
+  <div
+    cdkDropList
+    [id]="listId"
+    [cdkDropListData]="tasks"
+    [cdkDropListConnectedTo]="otherLists"
+    (cdkDropListDropped)="taskDropped.emit($event)"
+    class="column__list"
+  >
+    @for (task of tasks; track task.id) {
+      <app-task-card
+        [task]="task"
+        cdkDrag
+        [cdkDragData]="task"
+        (cardClick)="taskClick.emit(task)"
+      />
+    }
+
+    @if (tasks.length === 0) {
+      <div class="column__empty">
+        <span>No tasks</span>
+      </div>
+    }
+  </div>
+
+  <app-quick-add [status]="status" (add)="quickAdd.emit($event)" />
+</div>
